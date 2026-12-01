@@ -1,0 +1,45 @@
+---
+import SectionHead from './SectionHead.astro';
+
+const projects = [
+  {
+    name: 'AutoSkippy',
+    line: 'A Chrome extension that skips YouTube ads and Shorts. Over 2,000 people use it, which still surprises me.',
+    href: 'https://chromewebstore.google.com/detail/autoskippy-skip-intros-ad/dokilgnebmohchllgdpkcidnlmpjfaji',
+  },
+  {
+    name: 'TestMyProfilePicture',
+    line: 'Preview how your profile picture looks on every platform before you commit to it.',
+    href: 'https://testmyprofilepicture.vercel.app',
+  },
+  {
+    name: 'BeMyBee',
+    line: 'A customized digital valentine card for your amor where you take ONLY Yes as an answer.',
+    href: 'https://bemybee.vercel.app',
+  },
+];
+---
+
+<section class="reveal" aria-labelledby="built">
+  <div class="shell py-14 sm:py-20">
+    <SectionHead num="05" title="Little things I have built" id="built" />
+
+    <p class="measure mt-8 text-lg leading-relaxed text-ink/85">
+      Small apps, built for fun. No screenshots, no sales pitch. For my serious builds, head over to{' '}
+      <a class="link" href="https://raqib.tech">raqib.tech</a>.
+    </p>
+
+    <ul class="measure mt-8 divide-y divide-hairline border-y border-hairline">
+      {
+        projects.map((project) => (
+          <li class="py-6">
+            <a class="link font-display text-xl font-medium" href={project.href}>
+              {project.name}
+            </a>
+            <p class="mt-2 leading-relaxed text-ink/80">{project.line}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

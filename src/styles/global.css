@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FAF6EE;
+  --color-paper-soft: #F4EFE2;
+  --color-ink: #1C211A;
+  --color-forest: #2E4B3F;
+  --color-forest-ink: #223A30;
+  --color-marigold: #D97B36;
+  --color-hairline: #DDD5C2;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+  }
+
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .measure {
+    max-width: 65ch;
+  }
+
+  .link {
+    @apply text-forest underline decoration-hairline decoration-2 underline-offset-4 transition-colors hover:text-marigold hover:decoration-marigold;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs font-medium tracking-widest text-forest uppercase;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-forest focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-paper;
+  }
+
+  /* Portrait cutout: an irregular pebble shape */
+  .cutout {
+    border-radius: 58% 42% 55% 45% / 48% 52% 44% 56%;
+  }
+
+  /* Race bib card */
+  .bib {
+    position: relative;
+    transform: rotate(-1.4deg);
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  /* Punch holes near the top edge, like safety-pin holes */
+  .bib::before,
+  .bib::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    box-shadow: inset 0 1px 2px rgb(28 33 26 / 0.18);
+  }
+
+  .bib::before {
+    left: 12%;
+  }
+
+  .bib::after {
+    right: 12%;
+  }
+
+  /* Perforated tear line under the top band */
+  .bib-perf {
+    border-top: 2px dashed var(--color-hairline);
+  }
+
+  /* Passport stamp chips */
+  .stamp {
+    transform: rotate(var(--r, 0deg));
+    border: 2px solid var(--color-forest);
+    outline: 1px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 4px;
+    color: var(--color-forest);
+  }
+
+  .stamp-accent {
+    border-color: var(--color-marigold);
+    outline-color: var(--color-marigold);
+  }
+
+  .stamp-accent svg {
+    color: var(--color-marigold);
+  }
+
+  /* Elevation profile divider */
+  .elev-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .elev-peak {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(1.1rem);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .js .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js .elev-path {
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .js .elev.drawn .elev-path {
+      stroke-dashoffset: 0;
+    }
+
+    .js .elev-peak {
+      opacity: 0;
+      transition: opacity 0.5s ease 0.9s;
+    }
+
+    .js .elev.drawn .elev-peak {
+      opacity: 1;
+    }
+  }
+}

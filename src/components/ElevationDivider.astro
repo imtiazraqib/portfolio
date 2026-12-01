@@ -1,0 +1,39 @@
+---
+// Elevation-profile divider: a ridge line drawn on scroll,
+// with one marigold marker at the highest peak. The marker is an
+// HTML dot so it stays round while the line stretches to full width.
+interface Props {
+  variant?: 1 | 2 | 3;
+}
+
+const { variant = 1 } = Astro.props;
+
+const ridges = {
+  1: { d: 'M0,62 L140,48 L260,55 L420,22 L560,44 L720,30 L880,52 L1050,40 L1200,58', peak: [420, 22] },
+  2: { d: 'M0,55 L160,45 L300,58 L470,38 L640,52 L780,18 L930,46 L1090,36 L1200,55', peak: [780, 18] },
+  3: { d: 'M0,50 L180,35 L340,56 L520,42 L700,58 L860,28 L1020,48 L1200,44', peak: [860, 28] },
+} as const;
+
+const { d, peak } = ridges[variant];
+const left = (peak[0] / 1200) * 100;
+const top = (peak[1] / 80) * 100;
+---
+
+<div class="shell elev my-4 sm:my-6" aria-hidden="true">
+  <div class="relative h-14 sm:h-16">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none" class="absolute inset-0 h-full w-full" fill="none">
+      <path
+        class="elev-path"
+        d={d}
+        pathLength="1"
+        stroke="var(--color-forest)"
+        stroke-width="2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <span
+      class="elev-peak absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-marigold"
+      style={`left:${left}%; top:${top}%`}></span>
+  </div>
+</div>

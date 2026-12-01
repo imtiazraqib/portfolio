@@ -1,0 +1,70 @@
+---
+import SectionHead from './SectionHead.astro';
+
+// Inner SVG markup per country: faint iconic silhouettes, like stamp ink.
+const icons: Record<string, string> = {
+  // Oman: a lateen-sailed dhow
+  dhow: '<path d="M25 6 L25 30 L41 30 Z"/><path d="M21 9 L21 28 L9 29 Z"/><path d="M8 33 C14 41 34 41 40 33 L38 31 C30 36 16 36 10 31 Z"/>',
+  // Canada: a maple leaf
+  maple:
+    '<path d="M24 4 L28 13 L33 10 L31 18 L40 19 L34 26 L38 33 L29 32 L26 36 L26 44 L22 44 L22 36 L19 32 L10 33 L14 26 L8 19 L17 18 L15 10 L20 13 Z"/>',
+  // India: the Taj Mahal
+  taj: '<path d="M24 7 C19 9 15 13 15 19 C15 25 19 29 24 29 C29 29 33 25 33 19 C33 13 29 9 24 7 Z"/><rect x="14" y="31" width="20" height="11"/><rect x="7" y="22" width="3.5" height="20"/><circle cx="8.75" cy="20" r="2.2"/><rect x="37.5" y="22" width="3.5" height="20"/><circle cx="39.25" cy="20" r="2.2"/>',
+  // Spain: a bull head
+  bull: '<path d="M6 10 C11 3 19 3 24 9 L24 13 C18 8 12 9 9 15 Z"/><path d="M42 10 C37 3 29 3 24 9 L24 13 C30 8 36 9 39 15 Z"/><path d="M14 15 C14 11 34 11 34 15 L30 34 C28 40 20 40 18 34 Z"/>',
+  // France: the Eiffel Tower
+  eiffel:
+    '<path d="M24 4 L26.5 13 L28 22 L33 33 L39 44 L31 44 C29 39 26 36 24 36 C22 36 19 39 17 44 L9 44 L15 33 L20 22 L21.5 13 Z"/><rect x="19" y="23" width="10" height="2"/>',
+  // Egypt: the pyramids
+  pyramids: '<path d="M4 42 L18 14 L32 42 Z"/><path d="M26 42 L36 24 L46 42 Z"/>',
+  // Bangladesh: the National Martyrs' Memorial
+  memorial:
+    '<path d="M24 5 L30 42 L33 42 L33 44 L15 44 L15 42 L18 42 Z"/><path d="M8 20 L18 44 L4 44 Z"/><path d="M40 20 L30 44 L44 44 Z"/>',
+};
+
+const stamps = [
+  { place: 'Oman', icon: 'dhow', r: '-2deg' },
+  { place: 'Bangladesh', icon: 'memorial', r: '-1.8deg' },
+  { place: 'Canada', icon: 'maple', r: '1.6deg', accent: true },
+  { place: 'India', icon: 'taj', r: '-1.2deg' },
+  { place: 'Spain', icon: 'bull', r: '2.2deg' },
+  { place: 'France', icon: 'eiffel', r: '-2.4deg' },
+  { place: 'Egypt', icon: 'pyramids', r: '1.2deg' },
+];
+---
+
+<section class="reveal" aria-labelledby="places">
+  <div class="shell py-14 sm:py-20">
+    <SectionHead num="03" title="Places" id="places" />
+
+    <p class="measure mt-8 text-lg leading-relaxed text-ink/85">
+      Some stamps from the passport, and a couple from the trail.
+    </p>
+
+    <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-8">
+      {
+        stamps.map((stamp) => (
+          <li
+            class:list={[
+              'stamp relative inline-flex items-center justify-center overflow-hidden px-6 py-4',
+              { 'stamp-accent': stamp.accent },
+            ]}
+            style={`--r:${stamp.r}`}
+          >
+            <svg
+              viewBox="0 0 48 48"
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 m-auto size-10 opacity-20"
+              fill="currentColor"
+            >
+              <Fragment set:html={icons[stamp.icon]} />
+            </svg>
+            <span class="relative font-mono text-sm font-semibold tracking-widest uppercase">
+              {stamp.place}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

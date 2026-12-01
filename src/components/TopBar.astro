@@ -1,0 +1,71 @@
+---
+const initialTime = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Edmonton',
+  hour12: false,
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+}).format(new Date());
+
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#running', label: 'Running' },
+  { href: '#places', label: 'Places' },
+  { href: '#now', label: 'Now' },
+  { href: '#built', label: 'Built' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-hairline bg-paper">
+  <div class="shell flex flex-wrap items-baseline gap-x-8 gap-y-1 py-3">
+    <a href="/" class="font-display text-lg font-semibold text-ink">Imtiaz Raqib</a>
+
+    <p class="order-2 font-mono text-xs tabular-nums text-forest sm:order-none">
+      <span class="mr-2 uppercase">Edmonton</span><time id="yeg-clock" class="inline-block min-w-[8ch]">{initialTime}</time>
+    </p>
+
+    <nav aria-label="Sections" class="order-3 -ml-1 w-full overflow-x-auto sm:order-none sm:ml-auto sm:w-auto">
+      <ul class="flex items-baseline gap-x-5 py-1 text-sm whitespace-nowrap">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                class="text-ink underline-offset-4 transition-colors hover:text-forest hover:underline"
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            class="font-medium text-forest underline decoration-hairline decoration-2 underline-offset-4 transition-colors hover:text-marigold hover:decoration-marigold"
+            href="https://raqib.tech"
+          >
+            Raqib Tech
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const clock = document.getElementById('yeg-clock');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Edmonton',
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    const tick = () => {
+      clock.textContent = fmt.format(new Date());
+      clock.setAttribute('datetime', new Date().toISOString());
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>

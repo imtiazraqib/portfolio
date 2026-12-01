@@ -1,0 +1,15 @@
+---
+// Trail-marker section heading: "01 · About"
+interface Props {
+  num: string;
+  title: string;
+  id: string;
+}
+
+const { num, title, id } = Astro.props;
+---
+
+<h2 id={id} class="flex flex-wrap items-baseline gap-x-3 gap-y-1 scroll-mt-24">
+  <span class="eyebrow">{num} &middot;</span>
+  <span class="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">{title}</span>
+</h2>
